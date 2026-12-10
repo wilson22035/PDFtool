@@ -86,7 +86,6 @@ svg { display: block; flex: 0 0 auto; }
 .section-heading h2 { font-size: 1.58rem; letter-spacing: -.04em; }
 .tool-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 13px; }
 .tool-card { grid-column: span 2; display: flex; flex-direction: column; align-items: start; text-align: start; gap: 8px; min-height: 154px; padding: 17px 19px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--ink); box-shadow: 0 3px 0 #3b234604; transition: transform .18s, background .18s, border-color .18s, box-shadow .18s; }
-.tool-card:nth-last-child(-n+2) { grid-column: span 3; }
 .tool-card:hover { border-color: #ad99de; transform: translateY(-3px); box-shadow: var(--shadow); background: #fff; }
 .tool-card h3 { font-size: 1.12rem; letter-spacing: -.018em; }
 .tool-card p { font-size: .93rem; color: var(--muted); line-height: 1.45; }
@@ -112,7 +111,7 @@ svg { display: block; flex: 0 0 auto; }
 .workspace-heading h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.18; letter-spacing: -.045em; }
 .workspace-heading p { color: var(--muted); margin-top: 5px; line-height: 1.55; }
 .switch-wrap { position: relative; }
-.tool-menu { position: absolute; z-index: 3; top: calc(100% + 7px); inset-inline-end: 0; width: 180px; border: 1px solid var(--line); padding: 5px; background: var(--surface); border-radius: 12px; box-shadow: var(--shadow); }
+.tool-menu { position: absolute; z-index: 3; top: calc(100% + 7px); inset-inline-end: 0; width: 180px; max-height: 53vh; overflow: auto; border: 1px solid var(--line); padding: 5px; background: var(--surface); border-radius: 12px; box-shadow: var(--shadow); }
 .tool-menu button { width: 100%; text-align: start; display: flex; align-items: center; gap: 8px; padding: 10px; background: transparent; border: 0; border-radius: 7px; font-size: .89rem; color: var(--ink); }
 .tool-menu button:hover, .tool-menu button[aria-current] { background: var(--violet-light); color: var(--violet-dark); }
 .empty-zone { min-height: 355px; display: grid; place-content: center; justify-items: center; text-align: center; padding: 30px 18px; border: 1.5px dashed #bfb0dc; background: #fcfaff; border-radius: var(--radius); }
@@ -218,7 +217,7 @@ dialog::backdrop { background: #211a3680; }
   .art-stack { left: 50%; transform: translate(-50%,-50%) scale(.65); }
   .tool-section { margin-top: 21px; }
   .tool-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
-  .tool-card, .tool-card:nth-last-child(-n+2) { grid-column: span 1; min-height: 143px; padding: 13px; }
+  .tool-card { grid-column: span 1; min-height: 143px; padding: 13px; }
   .tool-card:last-child { grid-column: span 2; min-height: 128px; }
   .work-layout { grid-template-columns: minmax(0, 1fr); }
   .settings { position: static; }
@@ -257,7 +256,7 @@ dialog::backdrop { background: #211a3680; }
   </header>
   <main class="shell" id="main" tabindex="-1" aria-busy="false"></main>
   <footer class="shell footer">
-    <span>頁序 Paperform <span class="footer-dot">·</span> 1.0</span>
+    <span>頁序 Paperform <span class="footer-dot">·</span> 1.1</span>
     <button class="text-button" type="button" data-action="help">操作說明</button>
   </footer>
   <input id="file-picker" type="file" multiple hidden>
@@ -1867,11 +1866,15 @@ const { getDocument, GlobalWorkerOptions, AnnotationMode, VerbosityLevel } = off
 const { PDFDocument, degrees } = globalThis.PDFLib;
 const iconNodes = {"Scissors":[["circle",{"cx":"6","cy":"6","r":"3"}],["path",{"d":"M8.12 8.12 12 12"}],["path",{"d":"M20 4 8.12 15.88"}],["circle",{"cx":"6","cy":"18","r":"3"}],["path",{"d":"M14.8 14.8 20 20"}]],"Combine":[["path",{"d":"M14 3a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1"}],["path",{"d":"M19 3a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1"}],["path",{"d":"m7 15 3 3"}],["path",{"d":"m7 21 3-3H5a2 2 0 0 1-2-2v-2"}],["rect",{"x":"14","y":"14","width":"7","height":"7","rx":"1"}],["rect",{"x":"3","y":"3","width":"7","height":"7","rx":"1"}]],"RotateCw":[["path",{"d":"M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"}],["path",{"d":"M21 3v5h-5"}]],"RotateCcw":[["path",{"d":"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"}],["path",{"d":"M3 3v5h5"}]],"ImageDown":[["path",{"d":"M10.3 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10l-3.1-3.1a2 2 0 0 0-2.814.014L6 21"}],["path",{"d":"m14 19 3 3v-5.5"}],["path",{"d":"m17 22 3-3"}],["circle",{"cx":"9","cy":"9","r":"2"}]],"Images":[["path",{"d":"m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16"}],["path",{"d":"M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2"}],["circle",{"cx":"13","cy":"7","r":"1","fill":"currentColor"}],["rect",{"x":"8","y":"2","width":"14","height":"14","rx":"2"}]],"FileText":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M10 9H8"}],["path",{"d":"M16 13H8"}],["path",{"d":"M16 17H8"}]],"ShieldCheck":[["path",{"d":"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"}],["path",{"d":"m9 12 2 2 4-4"}]],"ChevronDown":[["path",{"d":"m6 9 6 6 6-6"}]],"ChevronUp":[["path",{"d":"m18 15-6-6-6 6"}]],"ChevronLeft":[["path",{"d":"m15 18-6-6 6-6"}]],"ChevronRight":[["path",{"d":"m9 18 6-6-6-6"}]],"Upload":[["path",{"d":"M12 3v12"}],["path",{"d":"m17 8-5-5-5 5"}],["path",{"d":"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"}]],"FilePlus2":[["path",{"d":"M11.35 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v5.35"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{"d":"M14 19h6"}],["path",{"d":"M17 16v6"}]],"Undo2":[["path",{"d":"M9 14 4 9l5-5"}],["path",{"d":"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"}]],"Check":[["path",{"d":"M20 6 9 17l-5-5"}]],"X":[["path",{"d":"M18 6 6 18"}],["path",{"d":"m6 6 12 12"}]],"Download":[["path",{"d":"M12 15V3"}],["path",{"d":"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"}],["path",{"d":"m7 10 5 5 5-5"}]],"GripVertical":[["circle",{"cx":"9","cy":"12","r":"1"}],["circle",{"cx":"9","cy":"5","r":"1"}],["circle",{"cx":"9","cy":"19","r":"1"}],["circle",{"cx":"15","cy":"12","r":"1"}],["circle",{"cx":"15","cy":"5","r":"1"}],["circle",{"cx":"15","cy":"19","r":"1"}]],"TriangleAlert":[["path",{"d":"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"}],["path",{"d":"M12 9v4"}],["path",{"d":"M12 17h.01"}]],"Layers3":[["path",{"d":"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"}],["path",{"d":"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"}],["path",{"d":"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"}]],"ZoomIn":[["circle",{"cx":"11","cy":"11","r":"8"}],["line",{"x1":"21","x2":"16.65","y1":"21","y2":"16.65"}],["line",{"x1":"11","x2":"11","y1":"8","y2":"14"}],["line",{"x1":"8","x2":"14","y1":"11","y2":"11"}]],"Image":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2","ry":"2"}],["circle",{"cx":"9","cy":"9","r":"2"}],["path",{"d":"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"}]],"FolderOpen":[["path",{"d":"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"}]],"Plus":[["path",{"d":"M5 12h14"}],["path",{"d":"M12 5v14"}]],"CircleCheck":[["circle",{"cx":"12","cy":"12","r":"10"}],["path",{"d":"m9 12 2 2 4-4"}]],"Trash2":[["path",{"d":"M10 11v6"}],["path",{"d":"M14 11v6"}],["path",{"d":"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"}],["path",{"d":"M3 6h18"}],["path",{"d":"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"}]]};
 const tools = {
-  split: { name: '分割 PDF', icon: 'Scissors', color: 'violet', description: '按頁碼範圍分割，或抽出指定頁面。', export: '分割並匯出' },
-  merge: { name: '合併 PDF', icon: 'Combine', color: 'teal', description: '調整檔案和頁面順序，合成一份 PDF。', export: '合併並匯出' },
-  rotate: { name: '旋轉 PDF', icon: 'RotateCw', color: 'orange', description: '旋轉選取的頁面，即時確認方向。', export: '匯出旋轉後的 PDF' },
-  toPng: { name: 'PDF 轉 PNG', icon: 'ImageDown', color: 'blue', description: '將指定頁面轉成清晰的 PNG 圖片。', export: '轉換成 PNG' },
-  fromPng: { name: 'PNG 轉 PDF', icon: 'Images', color: 'pink', description: '排列多張 PNG，合成一份 PDF。', export: '轉換成 PDF' },
+  split: { name: '分割 PDF', input: 'pdf', output: 'pdf', icon: 'Scissors', color: 'violet', description: '按頁碼範圍分割，或抽出指定頁面。', export: '分割並匯出' },
+  merge: { name: '合併 PDF', input: 'pdf', output: 'pdf', icon: 'Combine', color: 'teal', description: '調整檔案和頁面順序，合成一份 PDF。', export: '合併並匯出' },
+  rotate: { name: '旋轉 PDF', input: 'pdf', output: 'pdf', icon: 'RotateCw', color: 'orange', description: '旋轉選取的頁面，即時確認方向。', export: '匯出旋轉後的 PDF' },
+  toPng: { name: 'PDF 轉 PNG', input: 'pdf', output: 'png', icon: 'ImageDown', color: 'blue', description: '將指定頁面匯出為 PNG 圖片。', export: '轉換成 PNG' },
+  toJpg: { name: 'PDF 轉 JPG', input: 'pdf', output: 'jpg', icon: 'ImageDown', color: 'orange', description: '將指定頁面轉為 JPG，可調整解析度及畫質。', export: '轉換成 JPG' },
+  fromPng: { name: 'PNG 轉 PDF', input: 'png', output: 'pdf', icon: 'Images', color: 'pink', description: '排列多張 PNG，合成一份 PDF。', export: '轉換成 PDF' },
+  fromJpg: { name: 'JPG 轉 PDF', input: 'jpg', output: 'pdf', icon: 'Images', color: 'teal', description: '排列多張 JPG，合成一份 PDF。', export: '轉換成 PDF' },
+  pngToJpg: { name: 'PNG 轉 JPG', input: 'png', output: 'jpg', icon: 'Image', color: 'violet', description: '批次轉換 PNG，透明處填成白色。', export: '轉換成 JPG' },
+  jpgToPng: { name: 'JPG 轉 PNG', input: 'jpg', output: 'png', icon: 'Image', color: 'blue', description: '將 JPG／JPEG 圖片轉存為 PNG。', export: '轉換成 PNG' },
 };
 
 const main = document.querySelector('#main');
@@ -1908,11 +1911,14 @@ let thumbnailQueue = [];
 function makeWorkspace() {
   return {
     files: [], pages: [], selected: new Set(), history: [],
-    range: { split: '', toPng: '' }, splitMode: 'groups', dpi: '150', background: 'white', paper: 'image', margin: '0',
+    range: {}, splitMode: 'groups', dpi: '150', background: 'white', quality: '0.90', paper: 'image', margin: '0',
   };
 }
-const workspaces = { pdf: makeWorkspace(), png: makeWorkspace() };
-const workspace = () => workspaces[tool === 'fromPng' ? 'png' : 'pdf'];
+const workspaces = { pdf: makeWorkspace(), png: makeWorkspace(), jpg: makeWorkspace() };
+const workspace = () => workspaces[tools[tool]?.input || 'pdf'];
+const hasPages = () => tools[tool].input === 'pdf';
+const hasRange = () => tool === 'split' || (hasPages() && tools[tool].output !== 'pdf');
+const canSort = () => tool === 'merge' || !hasPages();
 
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
@@ -1936,7 +1942,7 @@ function readableSize(bytes) {
 }
 
 function baseName(name) {
-  return name.replace(/\.(pdf|png)$/i, '').replace(/[\\/:*?"<>|\x00-\x1f]/g, '_').trim().slice(0, 95) || '文件';
+  return name.replace(/\.(pdf|png|jpe?g)$/i, '').replace(/[\\/:*?"<>|\x00-\x1f]/g, '_').trim().slice(0, 95) || '文件';
 }
 
 function showNotice(message, error = false) {
@@ -2005,7 +2011,7 @@ function homeMarkup() {
     </div>
   </section>
   <section class="tool-section" aria-labelledby="tools-title">
-    <div class="section-heading"><h2 id="tools-title">PDF 工具</h2></div>
+    <div class="section-heading"><h2 id="tools-title">PDF 與圖片工具</h2></div>
     <div class="tool-grid">${Object.entries(tools).map(([key, item]) => `<button type="button" class="tool-card" data-action="tool" data-id="${key}">
       ${toolIcon(item)}<h3>${item.name}</h3><p>${item.description}</p></button>`).join('')}</div>
   </section>`;
@@ -2014,8 +2020,9 @@ function homeMarkup() {
 function workspaceMarkup() {
   const current = tools[tool];
   const ws = workspace();
-  const isImage = tool === 'fromPng';
-  const fileType = isImage ? 'PNG 圖片' : 'PDF 檔案';
+  const isImage = !hasPages();
+  const fileType = isImage ? `${current.input.toUpperCase()} 圖片` : 'PDF 檔案';
+  const formats = { jpg: '支援 .jpg 和 .jpeg，可一次加入多張', png: '可一次加入多張 .png 圖片', pdf: '支援 .pdf，可一次加入多個檔案' };
   return `<nav class="breadcrumb" aria-label="所在位置"><button type="button" class="text-button" data-action="home">工具總覽</button></nav>
     <div class="workspace-heading"><div class="heading-group">${toolIcon(current, 25)}<div><h1>${current.name}</h1><p>${current.description}</p></div></div>
       <div class="switch-wrap"><button type="button" class="button" data-action="switch" aria-expanded="false" aria-controls="tool-menu">切換工具 ${icon('ChevronDown', 16)}</button>
@@ -2023,7 +2030,7 @@ function workspaceMarkup() {
       </div></div>
     ${ws.files.length ? activeMarkup(ws, fileType, isImage) : `<section class="empty-zone" aria-label="檔案匯入區">
       <div class="drop-icon">${icon('Upload', 29)}</div><h2>拖放${fileType}到這裡</h2>
-      <p>${isImage ? '可一次加入多張 .png 圖片' : '支援 .pdf，可一次加入多個檔案'}</p>
+      <p>${formats[current.input]}</p>
       <button type="button" data-action="import" class="button primary large">${icon('FolderOpen')} 選擇${fileType}</button>
       ${ws.history.length ? '<button type="button" class="text-button" data-action="restore-empty">復原上一個操作</button>' : ''}
       <div class="busy-message" id="empty-progress" hidden><span class="spinner"></span><span></span></div>
@@ -2032,7 +2039,7 @@ function workspaceMarkup() {
 
 function activeMarkup(ws, fileType, isImage) {
   const showFiles = !isImage;
-  const canReorder = tool === 'merge' || isImage;
+  const canReorder = canSort();
   const pageText = isImage ? '圖片' : '頁面';
   return `<div class="work-layout"><section class="work-area" aria-labelledby="pages-title">
     <div class="work-toolbar">
@@ -2070,18 +2077,19 @@ function fileMarkup(ws, source, index, canReorder) {
 }
 
 function pageMarkup(page, index, ws, canReorder) {
-  const label = tool === 'fromPng' ? `圖 ${index + 1}` : `第 ${index + 1} 頁`;
+  const isImage = !hasPages();
+  const label = isImage ? `圖 ${index + 1}` : `第 ${index + 1} 頁`;
   const sourceName = escapeHTML(page.source.name);
-  const origin = tool === 'fromPng' ? sourceName : `${sourceName} · ${page.index + 1}`;
+  const origin = isImage ? sourceName : `${sourceName} · ${page.index + 1}`;
   const angle = page.turns * 90;
   return `<article class="page-card${ws.selected.has(page.id) ? ' is-selected' : ''}" data-page="${page.id}" ${canReorder ? 'draggable="true"' : ''}>
     <button type="button" class="page-hit" data-action="select-page" data-id="${page.id}" aria-label="${label}，${origin}" aria-pressed="${ws.selected.has(page.id)}">
-      <span class="preview-frame"><span class="tile-preview">${icon(tool === 'fromPng' ? 'Image' : 'FileText', 24)}</span><span class="select-mark">${icon('Check', 14)}</span></span>
+      <span class="preview-frame"><span class="tile-preview">${icon(isImage ? 'Image' : 'FileText', 24)}</span><span class="select-mark">${icon('Check', 14)}</span></span>
       <span class="page-label">${label}${angle ? ` · ${angle}°` : ''}</span><span class="page-origin" title="${origin}">${origin}</span>
     </button>
-    <div class="tile-tools${canReorder ? ' sortable' : ''}">${canReorder ? iconButton('page-back', `將${tool === 'fromPng' ? '圖片' : '頁面'}往前移`, 'ChevronLeft', page.id, index === 0) + iconButton('page-forward', `將${tool === 'fromPng' ? '圖片' : '頁面'}往後移`, 'ChevronRight', page.id, index === ws.pages.length - 1) : ''}
+    <div class="tile-tools${canReorder ? ' sortable' : ''}">${canReorder ? iconButton('page-back', `將${isImage ? '圖片' : '頁面'}往前移`, 'ChevronLeft', page.id, index === 0) + iconButton('page-forward', `將${isImage ? '圖片' : '頁面'}往後移`, 'ChevronRight', page.id, index === ws.pages.length - 1) : ''}
       ${tool === 'rotate' ? iconButton('rotate-page', '順時針旋轉這一頁', 'RotateCw', page.id) : ''}
-      ${tool === 'fromPng' ? iconButton('remove-file', '移除這張圖片', 'X', page.source.id) : ''}
+      ${isImage ? iconButton('remove-file', '移除這張圖片', 'X', page.source.id) : ''}
       ${iconButton('preview', '放大預覽', 'ZoomIn', page.id)}</div>
   </article>`;
 }
@@ -2095,20 +2103,29 @@ function settingsFields(ws) {
   const range = `<div class="field"><label for="page-range">指定頁碼（選填）</label>
     <input id="page-range" type="text" maxlength="2000" spellcheck="false" autocomplete="off" placeholder="例如 1–3, 7" aria-describedby="range-hint range-error" value="${escapeHTML(ws.range[tool] || '')}">
     <small id="range-hint">使用工作區頁碼。留空時使用縮圖選取。</small><small class="field-error" id="range-error" hidden></small></div>`;
+  const dpi = () => selectField('dpi', '解析度', [['150', '150 DPI · 一般使用'], ['300', '300 DPI · 高解析度']], ws.dpi);
+  const quality = () => selectField('quality', 'JPG 畫質', [['0.80', '80% · 較小檔案'], ['0.90', '90% · 一般使用'], ['0.96', '96% · 高畫質']], ws.quality);
   switch (tool) {
     case 'split':
       return range + selectField('splitMode', '分割方式', [['groups', '每個範圍各存為一份'], ['pages', '每頁各存為一份'], ['joined', '抽出的頁面合成一份']], ws.splitMode);
     case 'toPng':
-      return range + selectField('dpi', '解析度', [['150', '150 DPI · 一般使用'], ['300', '300 DPI · 高解析度']], ws.dpi)
+      return range + dpi()
         + selectField('background', '頁面背景', [['white', '白色'], ['transparent', '透明（未印色的區域）']], ws.background);
+    case 'toJpg':
+      return range + dpi() + quality();
     case 'rotate':
       return `<div class="field"><label>旋轉選取的頁面</label><div class="rotation-buttons">
         <button type="button" class="button" data-action="rotate-left">${icon('RotateCcw', 17)} 向左 90°</button>
         <button type="button" class="button" data-action="rotate-right">${icon('RotateCw', 17)} 向右 90°</button></div>
         <small>可以逐頁調整。匯出會保留工作區中的所有頁面。</small></div>`;
     case 'fromPng':
+    case 'fromJpg':
       return selectField('paper', '紙張尺寸', [['image', '依照原圖比例'], ['auto', 'A4 · 依圖片自動直橫'], ['portrait', 'A4 · 直式'], ['landscape', 'A4 · 橫式']], ws.paper)
         + selectField('margin', '頁面邊界', [['0', '無邊界'], ['5', '5 mm'], ['10', '10 mm'], ['15', '15 mm']], ws.margin);
+    case 'pngToJpg':
+      return quality() + '<p class="settings-note">保留像素尺寸，透明區域會填成白色。</p>';
+    case 'jpgToPng':
+      return '<p class="settings-note">依照圖片的顯示方向匯出，保留像素尺寸。</p>';
     default:
       return '<p class="settings-note">依工作區的順序，合併所有選取的頁面。</p>';
   }
@@ -2135,7 +2152,7 @@ function setTool(next) {
 
 function selectAll(ws, selected) {
   ws.selected = new Set(selected ? ws.pages.map(page => page.id) : []);
-  if (tool in ws.range) ws.range[tool] = '';
+  if (hasRange()) ws.range[tool] = '';
   const rangeInput = document.querySelector('#page-range');
   if (rangeInput) rangeInput.value = '';
   updateStatus();
@@ -2173,7 +2190,7 @@ function exportPlan(ws) {
   const ranges = selectedRanges(ws);
   const pages = ranges.flat();
   if (!pages.length) return { batches: [] };
-  if (tool === 'toPng' || (tool === 'split' && ws.splitMode === 'pages')) return { batches: pages.map(page => [page]) };
+  if (tools[tool].output !== 'pdf' || (tool === 'split' && ws.splitMode === 'pages')) return { batches: pages.map(page => [page]) };
   if (tool === 'split' && ws.splitMode === 'groups') return { batches: ranges };
   return { batches: [pages] };
 }
@@ -2207,7 +2224,7 @@ function updateStatus() {
     const hit = card.querySelector('.page-hit');
     hit.setAttribute('aria-pressed', String(selected));
   }
-  main.querySelector('#selection-count').textContent = `已選 ${affected.size} ${tool === 'fromPng' ? '張' : '頁'}`;
+  main.querySelector('#selection-count').textContent = `已選 ${affected.size} ${hasPages() ? '頁' : '張'}`;
   const errorLabel = main.querySelector('#range-error');
   if (errorLabel) {
     errorLabel.textContent = error || '';
@@ -2215,10 +2232,10 @@ function updateStatus() {
     main.querySelector('#page-range').setAttribute('aria-invalid', String(Boolean(error)));
   }
   const count = plan?.batches.length || 0;
-  const kind = tool === 'toPng' ? 'PNG' : 'PDF';
+  const kind = tools[tool].output.toUpperCase();
   let summary = count ? `${count} 個 ${kind}` : '—';
   if (count > 1) summary += ' · 可下載 ZIP';
-  else if (count && tool !== 'toPng') summary += ` · ${plan.batches[0].length} 頁`;
+  else if (count && kind === 'PDF') summary += ` · ${plan.batches[0].length} 頁`;
   main.querySelector('#output-summary').textContent = summary;
   main.querySelector('#settings-note').textContent = tool === 'rotate' && ws.files.length > 1 ? '不同來源的頁面會一起存成一份 PDF。' : '匯出會另存新檔。';
   for (const button of main.querySelectorAll('.work-area button, .settings select, .settings input, .rotation-buttons button')) {
@@ -2257,18 +2274,18 @@ function updateProgress(done, total, message) {
 }
 
 function pickFiles() {
-  picker.accept = tool === 'fromPng' ? '.png,image/png' : '.pdf,application/pdf';
+  picker.accept = { png: '.png,image/png', jpg: '.jpg,.jpeg,image/jpeg', pdf: '.pdf,application/pdf' }[tools[tool].input];
   picker.value = '';
   picker.click();
 }
 
-async function createSource(file, png) {
-  const source = { id: ++serial, name: file.name, blob: file, thumbnails: new Map(), count: 0, pdf: null, imageURL: null };
-  if (png) {
+async function createSource(file, format) {
+  const source = { id: ++serial, name: file.name, blob: file, format, thumbnails: new Map(), count: 0, pdf: null, imageURL: null };
+  if (format !== 'pdf') {
     const header = new Uint8Array(await file.slice(0, 8).arrayBuffer());
-    const magic = [137, 80, 78, 71, 13, 10, 26, 10];
-    if (header.length !== 8 || !header.every((value, index) => value === magic[index])) throw new Error('請加入有效的 PNG 檔案。');
-    const pixels = await createImageBitmap(file);
+    const magic = format === 'png' ? [137, 80, 78, 71, 13, 10, 26, 10] : [255, 216, 255];
+    if (!magic.every((value, index) => header[index] === value)) throw new Error('圖片格式有誤。');
+    const pixels = await createImageBitmap(file, { imageOrientation: 'from-image' });
     try {
       source.width = pixels.width;
       source.height = pixels.height;
@@ -2304,13 +2321,17 @@ async function createSource(file, png) {
   return source;
 }
 
-function canvasToPNG(canvas) {
+function canvasToImage(canvas, format, quality) {
+  const mime = format === 'jpg' ? 'image/jpeg' : 'image/png';
   return new Promise((resolve, reject) => {
-    canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('無法建立 PNG。')), 'image/png');
+    canvas.toBlob(blob => {
+      if (blob?.type === mime) resolve(blob);
+      else reject(new Error(`無法建立 ${format.toUpperCase()}。`));
+    }, mime, quality);
   });
 }
 
-async function renderPdfPage(page, { dpi, maxSide, transparent = false, signal } = {}) {
+async function renderPdfPage(page, { dpi, maxSide, format = 'png', quality, transparent = false, signal } = {}) {
   signal?.throwIfAborted();
   const original = await page.source.pdf.getPage(page.index + 1);
   const rotation = (original.rotate + 90 * page.turns + 360) % 360;
@@ -2336,7 +2357,7 @@ async function renderPdfPage(page, { dpi, maxSide, transparent = false, signal }
   try {
     await task.promise;
     signal?.throwIfAborted();
-    return await canvasToPNG(canvas);
+    return await canvasToImage(canvas, format, quality);
   } finally {
     signal?.removeEventListener('abort', cancel);
     canvas.width = canvas.height = 0;
@@ -2458,18 +2479,20 @@ async function composePDF(pages, cache, signal, preserveDocument, reportPage) {
   return new Blob([await output.save({ updateFieldAppearances: false })], { type: 'application/pdf' });
 }
 
-async function embedImage(output, source) {
-  const bitmap = await createImageBitmap(source.blob);
+async function encodeImage(source, format, quality) {
+  const bitmap = await createImageBitmap(source.blob, { imageOrientation: 'from-image' });
   const canvas = document.createElement('canvas');
   try {
     canvas.width = bitmap.width;
     canvas.height = bitmap.height;
     const context = canvas.getContext('2d');
     if (!context) throw new Error('瀏覽器無法處理這張圖片。');
+    if (format === 'jpg') {
+      context.fillStyle = '#fff';
+      context.fillRect(0, 0, canvas.width, canvas.height);
+    }
     context.drawImage(bitmap, 0, 0);
-    // The browser normalizes PNG encodings and color profiles before embedding.
-    const normalized = await canvasToPNG(canvas);
-    return await output.embedPng(await normalized.arrayBuffer());
+    return await canvasToImage(canvas, format, quality);
   } finally {
     bitmap.close();
     canvas.width = canvas.height = 0;
@@ -2481,7 +2504,10 @@ async function imagesToPDF(pages, ws, signal, reportPage) {
   const margin = Number(ws.margin) * 72 / 25.4;
   for (const { source } of pages) {
     signal.throwIfAborted();
-    const image = await embedImage(output, source);
+    // Normalize display orientation and color in the browser before embedding.
+    const normalized = await encodeImage(source, source.format, .96);
+    const bytes = await normalized.arrayBuffer();
+    const image = source.format === 'jpg' ? await output.embedJpg(bytes) : await output.embedPng(bytes);
     const a4 = [595.276, 841.89];
     const landscape = ws.paper === 'landscape' || (ws.paper === 'auto' && image.width > image.height);
     const imageScale = Math.min(.75, 14400 / Math.max(image.width, image.height));
@@ -2538,17 +2564,34 @@ async function setPngDensity(blob, dpi) {
   return new Blob(parts, { type: 'image/png' });
 }
 
+async function setJpegDensity(blob, dpi) {
+  const header = new Uint8Array(await blob.slice(0, 20).arrayBuffer());
+  const jfif = [0xff, 0xe0, 0, 16, 0x4a, 0x46, 0x49, 0x46, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0];
+  const density = new Uint8Array(5);
+  const view = new DataView(density.buffer);
+  density[0] = 1; // Dots per inch in a JFIF APP0 segment.
+  view.setUint16(1, dpi);
+  view.setUint16(3, dpi);
+  if (jfif.slice(0, 9).every((value, index) => header[index + 2] === value)) {
+    return new Blob([blob.slice(0, 13), density, blob.slice(18)], { type: blob.type });
+  }
+  jfif.splice(11, 5, ...density);
+  return new Blob([blob.slice(0, 2), new Uint8Array(jfif), blob.slice(2)], { type: blob.type });
+}
+
 function outputBase(ws) {
   if (tool === 'merge' && ws.files.length > 1) return '合併文件';
   if (tool === 'rotate' && ws.files.length > 1) return '旋轉文件';
-  if (tool === 'fromPng' && ws.files.length > 1) return '圖片合輯';
+  if (!hasPages() && ws.files.length > 1) return tools[tool].output === 'pdf' ? '圖片合輯' : '圖片轉換';
   if (ws.files.length > 1) return 'PDF工作區';
   return baseName(ws.files[0].name);
 }
 
 async function makeResults(ws, plan, signal) {
   const basename = outputBase(ws);
+  const current = tools[tool];
   const results = [];
+  const outputNames = new Set();
   const cache = new Map();
   const globalPageNumbers = new Map(ws.pages.map((page, index) => [page.id, index + 1]));
   const width = Math.max(2, String(plan.batches.length).length);
@@ -2556,20 +2599,32 @@ async function makeResults(ws, plan, signal) {
   let done = 0;
   const report = count => {
     done += count;
-    updateProgress(done, total, done === total ? '正在完成檔案…' : `已處理 ${done} / ${total} ${tool === 'fromPng' ? '張' : '頁'}`);
+    updateProgress(done, total, done === total ? '正在完成檔案…' : `已處理 ${done} / ${total} ${hasPages() ? '頁' : '張'}`);
   };
   for (const [index, batch] of plan.batches.entries()) {
     signal.throwIfAborted();
     const sequence = String(index + 1).padStart(width, '0');
-    if (tool === 'toPng') {
+    if (current.output !== 'pdf' && hasPages()) {
       const dpi = Number(ws.dpi);
-      const canvasPNG = await renderPdfPage(batch[0], { dpi, transparent: ws.background === 'transparent', signal });
-      const blob = await setPngDensity(canvasPNG, dpi);
+      const canvasImage = await renderPdfPage(batch[0], {
+        dpi, format: current.output, quality: Number(ws.quality),
+        transparent: current.output === 'png' && ws.background === 'transparent', signal,
+      });
+      const blob = current.output === 'jpg' ? await setJpegDensity(canvasImage, dpi) : await setPngDensity(canvasImage, dpi);
       const pageNumber = globalPageNumbers.get(batch[0].id);
-      results.push({ name: `${basename}-${sequence}-第${pageNumber}頁.png`, blob });
+      results.push({ name: `${basename}-${sequence}-第${pageNumber}頁.${current.output}`, blob });
+      report(1);
+    } else if (current.output !== 'pdf') {
+      const { source } = batch[0];
+      const base = baseName(source.name);
+      let name = `${base}.${current.output}`;
+      for (let copy = 2; outputNames.has(name.toLowerCase()); copy += 1) name = `${base}-${copy}.${current.output}`;
+      outputNames.add(name.toLowerCase());
+      const blob = await encodeImage(source, current.output, Number(ws.quality));
+      results.push({ name, blob });
       report(1);
     } else {
-      const blob = tool === 'fromPng'
+      const blob = !hasPages()
         ? await imagesToPDF(batch, ws, signal, report)
         : await composePDF(batch, cache, signal, plan.batches.length === 1, report);
       const suffix = tool === 'split' ? `-分割${plan.batches.length > 1 ? `-${sequence}` : ''}` : tool === 'rotate' ? '-旋轉' : tool === 'merge' && ws.files.length === 1 ? '-合併' : '';
@@ -2582,7 +2637,7 @@ async function makeResults(ws, plan, signal) {
     const archive = new globalThis.JSZip();
     for (const result of results) archive.file(result.name, await result.blob.arrayBuffer());
     zip = {
-      name: `${basename}-${tool === 'toPng' ? 'PNG' : '分割PDF'}.zip`,
+      name: `${basename}-${current.output === 'pdf' ? '分割PDF' : current.output.toUpperCase()}.zip`,
       blob: await archive.generateAsync({ type: 'blob', compression: 'STORE' }, metadata => {
         signal.throwIfAborted();
         updateProgress(metadata.percent, 100, `打包 ZIP… ${Math.floor(metadata.percent)}%`);
@@ -2641,13 +2696,13 @@ function showResults() {
   const list = files.map(({ name, blob }, index) => `<li><span>${escapeHTML(name)} <span class="item-count">${readableSize(blob.size)}</span></span>${iconButton('download-file', '下載這個檔案', 'Download', index)}</li>`).join('');
   openDialog('匯出完成', `<p>已產生 ${files.length} 個檔案。</p><ul class="result-list" aria-label="輸出檔案">${list}</ul>`,
     `<button class="button" type="button" data-action="continue">${icon('FilePlus2', 17)} 將結果帶回工作台</button>
-    <button class="button primary" type="button" data-action="download-all">${icon('Download', 18)} ${zip ? '下載全部（ZIP）' : `下載${tool === 'toPng' ? ' PNG' : ' PDF'}`}</button>`);
+    <button class="button primary" type="button" data-action="download-all">${icon('Download', 18)} ${zip ? '下載全部（ZIP）' : `下載 ${tools[tool].output.toUpperCase()}`}</button>`);
   dialog.querySelector('[data-action="download-all"]').focus();
 }
 
 function showHelp() {
-  openDialog('操作說明', `<p>從首頁選擇工具，再拖入檔案。點縮圖可勾選，放大按鈕可預覽。合併時可拖曳檔案或個別頁面，PNG 轉 PDF 時可拖曳圖片。</p>
-    <p>切換 PDF 工具時，工作區的檔案和頁面排列會保留。匯出後可選擇「將結果帶回工作台」，並用「復原」取回這個工作區原先的內容。</p>
+  openDialog('操作說明', `<p>從首頁選擇工具，再拖入檔案。點縮圖可勾選，放大按鈕可預覽。合併 PDF 或轉換圖片時，可以拖曳縮圖來排序。</p>
+    <p>切換到使用相同檔案格式的工具時，保留工作區的檔案和排列。匯出後可選擇「將結果帶回工作台」，並用「復原」取回這個工作區原先的內容。</p>
     <p>關閉或重新整理分頁會清空工作區。需要保留的結果請先下載。</p>
     <small>頁序使用內嵌的 PDF.js、pdf-lib、JSZip 和 Lucide。授權文字隨程式提供。</small>`,
     '<button class="button primary" type="button" data-action="close-dialog">關閉</button>');
@@ -2659,7 +2714,7 @@ async function showPagePreview(id) {
   if (index < 0) return;
   const page = ws.pages[index];
   const revision = ++previewRevision;
-  openDialog(tool === 'fromPng' ? `圖片 ${index + 1} 預覽` : `第 ${index + 1} 頁預覽`,
+  openDialog(hasPages() ? `第 ${index + 1} 頁預覽` : `圖片 ${index + 1} 預覽`,
     '<div class="dialog-preview"><span class="busy-message" role="status"><span class="spinner"></span>載入預覽中…</span></div>');
   try {
     const blob = page.source.imageURL ? page.source.blob : await renderPdfPage(page, { maxSide: 1250 });
@@ -2722,7 +2777,7 @@ function removeFile(id, focus) {
       else surviving.push(page);
     }
     ws.pages = surviving;
-    ws.range = { split: '', toPng: '' };
+    ws.range = {};
   }, focus);
   main.querySelector('[data-action="import"]')?.focus({ preventScroll: true });
 }
@@ -2749,7 +2804,7 @@ function undo() {
 function selectPage(id) {
   const ws = workspace();
   const rangeInput = main.querySelector('#page-range');
-  if (rangeInput && ws.range[tool].trim()) {
+  if (rangeInput && ws.range[tool]?.trim()) {
     try {
       ws.selected = new Set(selectedRanges(ws).flat().map(page => page.id));
     } catch { /* Preserve the previous thumbnail selection if the input was invalid. */ }
@@ -2765,7 +2820,7 @@ function clearWorkspace() {
     ws.files = [];
     ws.pages = [];
     ws.selected = new Set();
-    ws.range = { split: '', toPng: '' };
+    ws.range = {};
   });
   main.querySelector('[data-action="restore-empty"]')?.focus();
   showNotice('已清空工作區。');
@@ -2774,7 +2829,8 @@ function clearWorkspace() {
 async function continueWithResults() {
   if (!lastResult) return;
   const { files } = lastResult;
-  const next = tool === 'toPng' ? 'fromPng' : tool === 'fromPng' ? 'rotate' : tool;
+  const { input, output } = tools[tool];
+  const next = output === 'jpg' ? 'fromJpg' : output === 'png' ? 'fromPng' : input !== 'pdf' ? 'rotate' : tool;
   const imported = files.map(item => new File([item.blob], item.name, { type: item.blob.type }));
   dialog.close();
   if (next !== tool) setTool(next);
@@ -2824,7 +2880,11 @@ document.addEventListener('click', event => {
   }
 });
 
-picker.addEventListener('change', () => importFiles(Array.from(picker.files)));
+picker.addEventListener('change', () => {
+  const files = Array.from(picker.files);
+  picker.value = '';
+  importFiles(files);
+});
 main.addEventListener('input', event => {
   if (!busy && event.target.id === 'page-range') {
     workspace().range[tool] = event.target.value;
@@ -2861,7 +2921,7 @@ document.addEventListener('keydown', event => {
     event.preventDefault();
     undo();
   }
-  if (event.altKey && ['merge', 'fromPng'].includes(tool) && ['ArrowLeft', 'ArrowRight'].includes(event.key) && event.target.dataset.action === 'select-page') {
+  if (event.altKey && canSort() && ['ArrowLeft', 'ArrowRight'].includes(event.key) && event.target.dataset.action === 'select-page') {
     event.preventDefault();
     const id = Number(event.target.dataset.id);
     movePage(id, workspace().pages.findIndex(page => page.id === id) + (event.key === 'ArrowLeft' ? -1 : 1), event.target);
@@ -2887,7 +2947,7 @@ document.addEventListener('dragleave', event => {
 document.addEventListener('dragstart', event => {
   if (busy) return event.preventDefault();
   const item = event.target.closest('[draggable="true"]');
-  if (!item || !tool || !['merge', 'fromPng'].includes(tool)) return;
+  if (!item || !tool || !canSort()) return;
   const kind = item.dataset.page ? 'page' : 'file';
   drag = { kind, id: Number(item.dataset[kind]) };
   event.dataTransfer.setData('application/x-paperform-item', `${kind}:${drag.id}`);
@@ -2940,7 +3000,7 @@ render();
 
 function importError(file, error) {
   if (error?.name === 'PasswordException' || /password/i.test(error?.message || '')) return `${file.name} 有開啟密碼，請先使用可開啟的副本。`;
-  if (tool === 'fromPng') return `${file.name} 無法讀取。請確認是完整的 PNG 圖片。`;
+  if (!hasPages()) return `${file.name} 無法讀取。請確認是完整的 ${tools[tool].input.toUpperCase()} 圖片。`;
   return `${file.name} 無法讀取。請確認檔案是有效的 PDF。`;
 }
 
@@ -2948,7 +3008,7 @@ async function importFiles(input, replace = false) {
   if (busy || !input.length) return;
   if (!tool) setTool('merge');
   const ws = workspace();
-  const isPng = tool === 'fromPng';
+  const format = tools[tool].input;
   busy = { type: 'import' };
   progress = { done: 0, total: input.length, message: '讀取檔案中…' };
   updateStatus();
@@ -2959,7 +3019,7 @@ async function importFiles(input, replace = false) {
     for (const [index, file] of input.entries()) {
       updateProgress(index, input.length, `讀取檔案 ${index + 1} / ${input.length}…`);
       try {
-        const source = await createSource(file, isPng);
+        const source = await createSource(file, format);
         files.push(source);
         for (let page = 0; page < source.count; page += 1) pages.push({ id: ++serial, source, index: page, turns: 0 });
       } catch (error) {
@@ -2972,7 +3032,7 @@ async function importFiles(input, replace = false) {
         ws.files = files;
         ws.pages = pages;
         ws.selected = new Set(pages.map(page => page.id));
-        ws.range = { split: '', toPng: '' };
+        ws.range = {};
       } else {
         ws.files = ws.files.concat(files);
         ws.pages = ws.pages.concat(pages);
